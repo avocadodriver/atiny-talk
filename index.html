@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#050a14" />
+<title>ATINY TALK · 에이티즈 팬덤 랜덤채팅</title>
+<meta name="description" content="항해 전, 나를 소개해요. ATEEZ 팬 에이티니를 위한 랜덤 채팅 ATINY TALK." />
+<meta property="og:title" content="ATINY TALK" />
+<meta property="og:description" content="항해 전, 나를 소개해요 🏴‍☠️ 같은 최애를 가진 에이티니를 찾아보세요." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070e1b'/%3E%3Ctext x='50' y='50' font-size='58' text-anchor='middle' dominant-baseline='central'%3E%E2%9A%93%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body data-screen="select">
+
+<!-- ── 배경(밤바다 · 돛대 · 갑판) ─────────────────────────────── -->
+<div class="scene" aria-hidden="true">
+  <div class="scene__sky"></div>
+  <div class="scene__stars"></div>
+  <div class="scene__glow"></div>
+  <div class="mast mast--left">
+    <span class="mast__pole"></span>
+    <span class="mast__yard mast__yard--a"></span>
+    <span class="mast__yard mast__yard--b"></span>
+    <span class="mast__rope mast__rope--a"></span>
+    <span class="mast__rope mast__rope--b"></span>
+    <span class="mast__flag"></span>
+  </div>
+  <div class="mast mast--right">
+    <span class="mast__pole"></span>
+    <span class="mast__yard mast__yard--a"></span>
+    <span class="mast__yard mast__yard--b"></span>
+    <span class="mast__rope mast__rope--a"></span>
+    <span class="mast__rope mast__rope--b"></span>
+    <span class="mast__flag"></span>
+  </div>
+  <div class="scene__sea">
+    <span class="scene__horizon"></span>
+    <span class="scene__wave scene__wave--a"></span>
+    <span class="scene__wave scene__wave--b"></span>
+    <span class="scene__wave scene__wave--c"></span>
+  </div>
+  <div class="scene__deck"></div>
+  <div class="scene__vignette"></div>
+</div>
+
+<!-- ── 연결 상태 배너 ───────────────────────────────────────── -->
+<div id="net-banner" class="banner" role="status" aria-live="polite">
+  <span class="banner__dot" aria-hidden="true"></span>
+  <span id="net-banner-text">연결이 불안정해 다시 연결 중입니다...</span>
+</div>
+
+<main class="app">
+
+  <!-- ── 브랜드 ─────────────────────────────────────────────── -->
+  <h1 class="brand">
+    <span class="brand__emoji" aria-hidden="true">⚓</span>
+    <span class="brand__word">ATINY TALK</span>
+    <span class="brand__emoji" aria-hidden="true">🏴‍☠️</span>
+  </h1>
+
+  <!-- ── 1. 소개 화면 ───────────────────────────────────────── -->
+  <section id="screen-select" class="screen screen--active" aria-labelledby="select-heading">
+    <div class="card intro">
+      <h2 id="select-heading" class="intro__heading">항해 전, 나를 소개해요</h2>
+
+      <div id="setup-notice" class="notice" hidden>
+        <p class="notice__title">⚙️ 아직 연결 설정이 필요해요</p>
+        <p class="notice__body">
+          <code>config.js</code>에 Supabase 프로젝트 주소와 <code>anon</code> 키를 넣어 주세요.<br />
+          <code>README.md</code>의 2~3단계를 따라 하면 5분이면 끝나요.
+        </p>
+      </div>
+
+      <p class="field-label" id="bias-label">나의 최애는?</p>
+      <div class="bias-grid" role="radiogroup" aria-labelledby="bias-label">
+        <label class="tile" data-bias="hongjoong">
+          <input class="sr-only" type="radio" name="bias" value="hongjoong" checked />
+          <img src="public/images/hongjoong.webp" alt="홍중" loading="eager" decoding="async" />
+          <span class="tile__label">홍중</span>
+        </label>
+        <label class="tile" data-bias="seonghwa">
+          <input class="sr-only" type="radio" name="bias" value="seonghwa" />
+          <img src="public/images/seonghwa.webp" alt="성화" loading="eager" decoding="async" />
+          <span class="tile__label">성화</span>
+        </label>
+        <label class="tile" data-bias="yunho">
+          <input class="sr-only" type="radio" name="bias" value="yunho" />
+          <img src="public/images/yunho.webp" alt="윤호" loading="eager" decoding="async" />
+          <span class="tile__label">윤호</span>
+        </label>
+        <label class="tile" data-bias="yeosang">
+          <input class="sr-only" type="radio" name="bias" value="yeosang" />
+          <img src="public/images/yeosang.webp" alt="여상" loading="lazy" decoding="async" />
+          <span class="tile__label">여상</span>
+        </label>
+        <label class="tile" data-bias="san">
+          <input class="sr-only" type="radio" name="bias" value="san" />
+          <img src="public/images/san.webp" alt="산" loading="lazy" decoding="async" />
+          <span class="tile__label">산</span>
+        </label>
+        <label class="tile" data-bias="mingi">
+          <input class="sr-only" type="radio" name="bias" value="mingi" />
+          <img src="public/images/mingi.webp" alt="민기" loading="lazy" decoding="async" />
+          <span class="tile__label">민기</span>
+        </label>
+        <label class="tile" data-bias="wooyoung">
+          <input class="sr-only" type="radio" name="bias" value="wooyoung" />
+          <img src="public/images/wooyoung.webp" alt="우영" loading="lazy" decoding="async" />
+          <span class="tile__label">우영</span>
+        </label>
+        <label class="tile" data-bias="jongho">
+          <input class="sr-only" type="radio" name="bias" value="jongho" />
+          <img src="public/images/jongho.webp" alt="종호" loading="lazy" decoding="async" />
+          <span class="tile__label">종호</span>
+        </label>
+        <label class="tile" data-bias="all">
+          <input class="sr-only" type="radio" name="bias" value="all" />
+          <img src="public/images/all.webp" alt="올팬" loading="lazy" decoding="async" />
+          <span class="tile__label">올팬</span>
+        </label>
+      </div>
+
+      <p class="field-label" id="age-label">나이</p>
+      <div class="age-row" role="radiogroup" aria-labelledby="age-label">
+        <label class="chip">
+          <input class="sr-only" type="radio" name="age" value="10대" checked />
+          <span>10대</span>
+        </label>
+        <label class="chip">
+          <input class="sr-only" type="radio" name="age" value="20대" />
+          <span>20대</span>
+        </label>
+        <label class="chip">
+          <input class="sr-only" type="radio" name="age" value="30대 이상" />
+          <span>30대 이상</span>
+        </label>
+      </div>
+    </div>
+
+    <button id="btn-start" type="button" class="btn btn--cta">
+      <span class="btn__text">에이티니 찾으러 가기</span>
+      <span class="btn__heart" aria-hidden="true">🖤</span>
+    </button>
+
+    <p class="footer-note">서로 존중하는 대화를 나눠 주세요 🏴‍☠️</p>
+  </section>
+
+  <!-- ── 2. 매칭 대기 화면 ──────────────────────────────────── -->
+  <section id="screen-searching" class="screen" aria-labelledby="searching-heading">
+    <div class="card searching">
+      <div class="radar" aria-hidden="true">
+        <span class="radar__ring"></span>
+        <span class="radar__ring"></span>
+        <span class="radar__ring"></span>
+        <img id="search-avatar" class="radar__avatar" src="public/images/hongjoong.webp" alt="" />
+      </div>
+
+      <h2 id="searching-heading" class="searching__heading">에이티니를 찾는 중이에요</h2>
+      <p id="searching-meta" class="searching__meta">최애 · 홍중 / 나이 · 10대</p>
+
+      <p class="searching__dots" aria-hidden="true"><span></span><span></span><span></span></p>
+      <p class="searching__hint">잠시만 기다려 주세요. 곧 항해가 시작돼요 🧭</p>
+
+      <button id="btn-cancel-search" type="button" class="btn btn--ghost">찾기 취소</button>
+    </div>
+  </section>
+
+  <!-- ── 3. 채팅 화면 ───────────────────────────────────────── -->
+  <section id="screen-chat" class="screen" aria-labelledby="chat-heading">
+    <div class="chat">
+      <header class="chat__head">
+        <img id="peer-avatar" class="chat__avatar" src="public/images/all.webp" alt="" />
+        <div class="chat__peer">
+          <p class="chat__name" id="chat-heading">
+            <span id="peer-name">에이티니</span>
+            <span id="peer-age" class="badge">10대</span>
+          </p>
+          <p id="peer-bias" class="chat__sub">최애 · 홍중</p>
+        </div>
+        <div class="chat__actions">
+          <button id="btn-new-match" type="button" class="btn btn--ghost btn--sm">새 에이티니 찾기</button>
+          <button id="btn-leave" type="button" class="btn btn--ghost btn--sm btn--danger">나가기</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" role="log" aria-live="polite" aria-label="대화 내용"></div>
+
+      <div id="peer-left" class="peer-left" hidden>
+        <p class="peer-left__text">상대방이 나갔어요 🏴‍☠️</p>
+        <p class="peer-left__hint">새 에이티니를 찾아볼까요?</p>
+        <button id="btn-find-again" type="button" class="btn btn--primary">새 에이티니 찾기</button>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <label class="sr-only" for="message-input">메시지 입력</label>
+        <input
+          id="message-input"
+          class="composer__input"
+          type="text"
+          name="message"
+          placeholder="메시지를 입력하세요"
+          maxlength="500"
+          enterkeyhint="send"
+          autocomplete="off"
+        />
+        <span id="char-count" class="composer__count">0/500</span>
+        <button id="btn-send" type="submit" class="composer__send">보내기</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p class="noscript">ATINY TALK은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p>
+</noscript>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
