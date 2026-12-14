@@ -99,6 +99,8 @@ grant select on public.chat_messages to anon, authenticated;
 -- ── 4. 공용 정리 함수 ───────────────────────────────────────────────────────
 --  · 90초 이상 신호가 없는 대기자는 대기열에서 제거
 --  · 15분 이상 움직임이 없는 채팅방은 closed 처리
+--  · closed 된 지 1분이 지난 채팅방과 그 메시지는 DB에서 완전히 삭제
+--    (chat_messages.room_id 는 on delete cascade 라서 메시지도 함께 지워집니다)
 --  · 닫힌 채팅방을 가리키는 대기열 표시 초기화
 create or replace function public.atiny_housekeeping()
 returns void
@@ -115,6 +117,11 @@ begin
          updated_at = now()
    where status = 'active'
      and updated_at < now() - interval '15 minutes';
+
+  -- 종료된 방은 잠시 뒤 흔적 없이 삭제 (메시지도 cascade 삭제)
+  delete from public.chat_rooms
+   where status = 'closed'
+     and updated_at < now() - interval '1 minute';
 
   update public.waiting_queue w
      set matched_room_id = null

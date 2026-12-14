@@ -84,8 +84,8 @@ window.ATINY_TALK_CONFIG = {
 | 표 | 역할 |
 | --- | --- |
 | `waiting_queue` | 매칭을 기다리는 사람 1줄. `last_seen` 90초가 지나면 자동 삭제 |
-| `chat_rooms` | 매칭된 1:1 방. `status` = `active` / `closed`, `updated_at` 15분 정지 시 자동 종료 |
-| `chat_messages` | 메시지 (1~500자) |
+| `chat_rooms` | 매칭된 1:1 방. `status` = `active` / `closed`. 15분간 움직임이 없으면 `closed` 로 종료되고, **종료 1분 뒤에는 메시지까지 DB에서 완전히 삭제**됩니다 |
+| `chat_messages` | 메시지 (1~500자). 방이 삭제되면 `on delete cascade` 로 함께 삭제 |
 
 ### RPC 함수
 
@@ -95,7 +95,7 @@ window.ATINY_TALK_CONFIG = {
 | `leave_chat(session_id, room_id)` | 대기열에서 삭제 + 내 활성 방을 `closed` 로 |
 | `send_chat_message(room_id, session_id, content)` | 길이(1~500) · 방 소속 · 활성 여부 검증 후 저장, 방 `updated_at` 갱신 |
 | `heartbeat_atiny(session_id)` | 20초마다 호출 — 대기 중이면 `last_seen`, 대화 중이면 방 `updated_at` 갱신 |
-| `atiny_housekeeping()` | 위 정리 작업을 모아 둔 내부 함수 (외부 호출 권한 없음) |
+| `atiny_housekeeping()` | 위 정리 작업을 모아 둔 내부 함수 (외부 호출 권한 없음). 90초 지난 대기자, 15분 지난 방, **종료 1분 지난 방과 메시지**를 삭제 |
 
 ### 실시간 + 폴백
 
@@ -104,6 +104,13 @@ window.ATINY_TALK_CONFIG = {
 - **대화 중**: `chat_messages` `INSERT` · `chat_rooms` `UPDATE` 구독 + **8초마다 방 상태 확인** + Realtime Presence 로 상대 접속 여부 확인.
 - **연결이 흔들리면**: 최대 3회 지수 백오프 재시도 + 상단 배너 `연결이 불안정해 다시 연결 중입니다...`
 - **탭을 닫으면**: `pagehide` / `beforeunload` 에서 `fetch(keepalive)` → 실패 시 `navigator.sendBeacon` 으로 `leave_chat` 호출 (대기열·방 정리).
+
+### 대화 기록은 남기지 않습니다
+
+- 방을 나가면 `status = 'closed'` 가 되고, **1분 뒤** `atiny_housekeeping()` 이 방과 메시지를 **DB에서 완전히 삭제**합니다.
+  (누군가 새로 매칭을 시도할 때마다 정리 함수가 돌기 때문에, 트래픽이 있는 동안에는 거의 바로 지워집니다.)
+- 15분 넘게 아무도 움직이지 않은 방도 자동으로 닫힌 뒤 같은 방식으로 삭제됩니다.
+- 즉, 서버 어딘가에 대화가 쌓여 있지 않습니다.
 
 ### 안전 장치
 
